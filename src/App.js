@@ -1,19 +1,18 @@
 import './App.css';
 import { useState, useEffect } from 'react'
-import axios from 'axios'
-import Filter from './Components/Filter';
-import  CountryNames from './Components/CountryNames';
+import Filter from './components/Filter';
+import CountryNames from './components/CountryNames';
+import countryService from './services/countryService';
  
 function App() {
   const [countries, setCountries] = useState([])
   const [nameFilter, setNameFilter] = useState('')
 
   useEffect(() => {
-  axios
-    .get('https://studies.cs.helsinki.fi/restcountries/api/all')
-    .then(response => {
-      const countries = response.data
-      const countryInfo = countries.map(country => {
+  countryService
+    .getAll()
+    .then(initialCountries => {
+        const countryInfo = initialCountries.map(country => {
         return {
           name: country.name.common,
           capital: country.capital ? country.capital[0] : 'No capital',

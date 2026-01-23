@@ -1,6 +1,14 @@
-import CountryName from "./CountryName"
+import { useState } from 'react'
+import CountryName from './CountryName'
 
 const CountryNames = ({ countryNamesToShow }) => {
+  const [selectedCountry, setSelectedCountry] = useState(null)
+  
+  const showCountryDetails = (id) => {
+      const country = countryNamesToShow.find(c => c.name === id)
+      setSelectedCountry(country)
+  }
+
   const numberOfCountries = countryNamesToShow.length
 
   if (numberOfCountries > 10) {
@@ -15,8 +23,12 @@ const CountryNames = ({ countryNamesToShow }) => {
     return (
       <div>
         {countryNamesToShow.map((country) => 
-          <div key={country.name}>{country.name}</div>
+          <div key={country.name}>
+            {country.name} 
+            <button onClick={() => showCountryDetails(country.name)}>Show</button>
+          </div>
         )}
+        {selectedCountry && <CountryName country={selectedCountry} />}
       </div>
     )
   }
