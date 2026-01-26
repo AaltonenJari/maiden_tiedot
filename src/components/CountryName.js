@@ -1,3 +1,5 @@
+import WeatherReport from "./WeatherReport";
+
 const CountryName = (props) => {
   return (
     <div>
@@ -12,6 +14,9 @@ const CountryName = (props) => {
         )}
       </ul>
       <img src={props.country.flag} alt={`Flag of ${props.country.name}`} />
+      <div>
+        <WeatherReport city={props.country.capital} country={props.country.name} />
+      </div>
     </div>
   )
 }

@@ -1,9 +1,13 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import CountryName from './CountryName'
 
 const CountryNames = ({ countryNamesToShow }) => {
   const [selectedCountry, setSelectedCountry] = useState(null)
   
+  useEffect(() => {
+    setSelectedCountry(null)
+  }, [countryNamesToShow])
+
   const showCountryDetails = (id) => {
       const country = countryNamesToShow.find(c => c.name === id)
       setSelectedCountry(country)

@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import Filter from './components/Filter';
 import CountryNames from './components/CountryNames';
 import countryService from './services/countryService';
- 
+
 function App() {
   const [countries, setCountries] = useState([])
   const [nameFilter, setNameFilter] = useState('')
